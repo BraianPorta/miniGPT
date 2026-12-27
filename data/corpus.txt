@@ -1,0 +1,6 @@
+La inteligencia artificial aprende a partir de ejemplos.
+Un modelo de lenguaje intenta predecir el siguiente token.
+El entrenamiento modifica todos los parámetros de la red neuronal.
+Los embeddings se aprenden al mismo tiempo que la atención.
+Este es únicamente un corpus pequeño para comprobar el tokenizador.
+Para entrenar un modelo útil será necesario sustituirlo por mucho más texto.
