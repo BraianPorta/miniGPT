@@ -1,0 +1,5 @@
+deps/
+*_render/
+*.pdf
+original_extraido.txt
+inspeccion_completa.txt

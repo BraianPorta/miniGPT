@@ -6,11 +6,32 @@ function [inputIDs, targetIDs] = getRandomMiniBatch( ...
 % targetIDs es inputIDs desplazado una posicion.
 
     arguments
-        tokenStream (1,:) {mustBeNumeric}
+        tokenStream
         contextSize (1,1) double {mustBeInteger,mustBePositive}
         miniBatchSize (1,1) double {mustBeInteger,mustBePositive}
     end
 
+    if iscell(tokenStream)
+        counts = max(cellfun(@numel, tokenStream) - contextSize, 0);
+        cumulative = cumsum(counts);
+        if isempty(cumulative) || cumulative(end) == 0
+            error("miniGPT:ShortTrainingData", ...
+                "Ningun documento tiene mas de %d tokens. Reduce sequenceLength.", contextSize);
+        end
+        inputIDs = zeros(contextSize, miniBatchSize, "uint32");
+        targetIDs = zeros(contextSize, miniBatchSize, "uint32");
+        draws = randi(cumulative(end), 1, miniBatchSize);
+        for b = 1:miniBatchSize
+            doc = find(draws(b) <= cumulative, 1);
+            previous = 0;
+            if doc > 1, previous = cumulative(doc-1); end
+            s = draws(b) - previous;
+            ids = tokenStream{doc};
+            inputIDs(:, b) = ids(s:s+contextSize-1).';
+            targetIDs(:, b) = ids(s+1:s+contextSize).';
+        end
+        return;
+    end
     maximumStart = numel(tokenStream) - contextSize;
 
     if maximumStart < 1

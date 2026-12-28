@@ -25,8 +25,8 @@ function tokenizer = trainByteBPE(corpusFile, numMerges, minFrequency)
             "No se encuentra el corpus: %s", corpusFile);
     end
 
-    text = fileread(corpusFile);
-    bytes = unicode2native(text, "UTF-8");
+    text = readTextUTF8(corpusFile);
+    bytes = unicode2native(char(text), "UTF-8");
 
     if isempty(bytes)
         error("trainByteBPE:EmptyCorpus", "El corpus esta vacio.");

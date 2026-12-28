@@ -12,16 +12,14 @@ end
 
 
 function result = sumSquares(node)
-    result = dlarray(single(0));
+    result = [];
     names = fieldnames(node);
 
     for index = 1:numel(names)
         value = node.(names{index});
-        if isstruct(value)
-            result = result + sumSquares(value);
-        else
-            result = result + sum(value.^2, "all");
-        end
+        if isstruct(value), term = sumSquares(value);
+        else, term = sum(value.^2, "all"); end
+        if isempty(result), result = term; else, result = result + term; end
     end
 end
 

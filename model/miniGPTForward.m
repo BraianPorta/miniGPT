@@ -51,8 +51,10 @@ function logits = miniGPTForward(parameters, tokenIDs, config, isTraining)
         X, parameters.FinalLNScale, parameters.FinalLNBias);
 
     % Weight tying: Wsalida = TokenEmbedding'.
-    logits = pagemtimes(parameters.TokenEmbedding.', X) ...
-        + reshape(parameters.OutputBias, [], 1, 1);
+    logits = pagemtimes(parameters.TokenEmbedding.', X);
+    if isfield(parameters, "OutputBias")
+        logits = logits + reshape(parameters.OutputBias, [], 1, 1);
+    end
 end
 
 
@@ -80,7 +82,7 @@ function Y = causalSelfAttention(X, block, config, isTraining)
     scores = scores / sqrt(single(headDim));
 
     % Triangulo superior: posiciones futuras. Se suma -1e9 antes de softmax.
-    futureMask = triu(ones(T, T, "single"), 1);
+    futureMask = triu(ones(T, T, "like", extractdata(Q)), 1);
     scores = scores - 1.0e9 * futureMask;
 
     weights = softmaxAlong(scores, 2);
@@ -129,7 +131,8 @@ function Y = dropoutForward(X, probability, isTraining)
     end
 
     keepProbability = single(1 - probability);
-    mask = single(rand(size(X)) < keepProbability);
+    mask = cast(rand(size(X), "like", extractdata(X)) < keepProbability, ...
+        "like", extractdata(X));
     Y = X .* mask ./ keepProbability;
 end
 

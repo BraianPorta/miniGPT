@@ -8,7 +8,8 @@ end
 
 
 function output = zerosLike(value)
-    output = dlarray(zeros(size(value), "single"));
+    raw = extractdata(value);
+    output = dlarray(zeros(size(raw), "like", raw));
 end
 
 

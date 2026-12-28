@@ -12,8 +12,8 @@ function tokenStream = createTokenStream(corpusFile, tokenizer)
         error("No se encuentra el corpus: %s", corpusFile);
     end
 
-    text = string(fileread(corpusFile));
-    tokenStream = encodeByteBPE(text, tokenizer, false, true);
+    text = readTextUTF8(corpusFile);
+    tokenStream = encodeText(text, tokenizer, true, true);
 
     if numel(tokenStream) < 2
         error("El corpus codificado debe contener al menos dos tokens.");
