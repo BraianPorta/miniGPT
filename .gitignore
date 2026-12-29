@@ -1,7 +1,0 @@
-# MATLAB temporary/backup files
-*.asv
-*.m~
-results/
-pretrained/gpt2-124M/
-verification/deps/
-verification/reference/

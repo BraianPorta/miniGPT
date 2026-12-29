@@ -1,0 +1,44 @@
+La inteligencia artificial aprende patrones estadísticos a partir de ejemplos.
+Un modelo de lenguaje intenta predecir el siguiente token de una secuencia.
+El entrenamiento modifica todos los parámetros de la red neuronal mediante gradientes.
+Los embeddings se aprenden al mismo tiempo que las matrices de atención.
+Una red Transformer utiliza capas de atención causal y bloques feed-forward.
+La atención causal impide consultar posiciones futuras dentro de la ventana.
+Cada bloque aplica normalización de capa antes de la atención y del perceptrón multicapa.
+Las conexiones residuales facilitan el flujo de gradientes durante el entrenamiento.
+El tokenizador byte-level BPE convierte el texto UTF-8 en identificadores numéricos.
+Las subpalabras más frecuentes se fusionan de forma iterativa para reducir la secuencia.
+La función de coste mide la entropía cruzada entre logits y tokens objetivo.
+La perplejidad expresa la incertidumbre media del modelo al predecir cada token.
+El optimizador Adam adapta el paso de cada parámetro con dos momentos móviles.
+El calentamiento lineal inicial estabiliza las primeras iteraciones de optimización.
+El decaimiento coseno reduce suavemente la tasa de aprendizaje hasta un mínimo.
+El recorte por norma global evita explosiones de gradiente en lotes difíciles.
+La validación periódica permite detectar cuándo aparece el sobreajuste en el modelo.
+La parada temprana con paciencia detiene el entrenamiento si no mejora la validación.
+El mejor modelo se guarda según la menor pérdida medida en el conjunto de validación.
+El dropout apaga activaciones al azar durante el entrenamiento para regularizar la red.
+En inferencia el dropout se desactiva y el modelo genera tokens de forma autoregresiva.
+La temperatura escala los logits antes de softmax para controlar la diversidad del texto.
+El muestreo top-k restringe la elección a los candidatos con mayor probabilidad.
+Sin caché de claves y valores se recalcula toda la ventana en cada paso generado.
+El tamaño del contexto limita el número máximo de tokens visibles por la atención.
+La compartición de pesos une los embeddings de entrada con la proyección de salida.
+El corpus de entrenamiento condiciona el vocabulario y el estilo de las respuestas.
+Un corpus pequeño favorece la memorización rápida y limita la generalización real.
+La matriz de embeddings posicionales aprendidos aporta información del orden textual.
+Cada cabeza de atención proyecta los vectores en consultas, claves y valores distintos.
+La activación GELU suaviza la respuesta no lineal dentro del bloque feed-forward.
+La entropía cruzada disminuye cuando el modelo asigna mayor probabilidad al token real.
+El aprendizaje profundo combina álgebra matricial, diferenciación automática y optimización.
+Los modelos autoregresivos generan texto un token cada vez usando el contexto previo.
+Un buen protocolo experimental separa datos de entrenamiento y datos de validación.
+La regularización reduce la brecha entre la pérdida de entrenamiento y la de validación.
+La evaluación en texto no visto comprueba si la red realmente generaliza patrones.
+El ajuste de hiperparámetros depende de las curvas de pérdida y de la perplejidad.
+Los tensores dlarray en MATLAB permiten calcular gradientes de forma automática.
+El entrenamiento final almacena pesos, tokenizador, configuración e historial de pérdidas.
+Las métricas numéricas deben complementarse siempre con ejemplos reales de texto generado.
+El descenso de la pérdida en validación confirma progreso más allá de la memorización.
+Un modelo de lenguaje aprende probabilidades condicionadas sobre secuencias de símbolos.
+La calidad del texto generado mejora cuando el corpus es amplio, limpio y coherente.
